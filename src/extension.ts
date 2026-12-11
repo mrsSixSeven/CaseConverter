@@ -1,6 +1,12 @@
 import * as vscode from 'vscode';
 import { convertCase } from './CaseConverter';
 
+/**
+ * Активирует расширение и регистрирует команды преобразования текста.
+ *
+ * Параметры:
+ *     context - контекст расширения VS Code, используемый для хранения подписок.
+ */
 export function activate(context: vscode.ExtensionContext) {
     const formats = [
         'camelCase',
