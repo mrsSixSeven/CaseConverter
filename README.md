@@ -10,6 +10,7 @@ Case Converter - расширение для Visual Studio Code, предназ�
 ## Диаграмма
 
 ```mermaid
+%%{init: {'theme': 'dark}}%%
 flowchart TD
     A([Начало]) --> B["Команда:<br/>Преобразовать регистр"]
     B --> C{"Текст выделен?"}
