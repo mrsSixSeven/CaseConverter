@@ -7,6 +7,38 @@ Case Converter - расширение для Visual Studio Code, предназ�
 
 Расширение позволяет быстро изменять регистр букв и разделители между словами без необходимости вручную редактировать текст и поддерживает семь форматов.
 
+## Диаграмма
+
+```mermaid
+flowchart TD
+    A([Начало]) --> B["Команда:<br/>Преобразовать регистр"]
+    B --> C{"Текст выделен?"}
+    C -->|Нет| D["Предупреждение.<br/>Стоп"]
+    C -->|Да| E["Выбор формата<br/>преобразования"]
+    E --> F["convertCase(text, format)"]
+    F --> G["splitWords(text):<br/>массив слов в нижнем регистре"]
+    G --> H{"Какой формат<br/>выбран?"}
+
+    H -->|camelCase| I1["toCamelCase"]
+    H -->|PascalCase| I2["toPascalCase"]
+    H -->|snake_case| I3["toSnakeCase"]
+    H -->|UPPER_SNAKE_CASE| I4["toUpperSnakeCase"]
+    H -->|kebab-case| I5["toKebabCase"]
+    H -->|lowercase| I6["toLowerCase"]
+    H -->|UPPERCASE| I7["toUpperCase"]
+
+    I1 --> J["Замена выделенного<br/>текста результатом"]
+    I2 --> J
+    I3 --> J
+    I4 --> J
+    I5 --> J
+    I6 --> J
+    I7 --> J
+
+    J --> K([Конец])
+    D --> K
+```
+
 ## Поддерживаемые форматы
 
 ### camelCase
